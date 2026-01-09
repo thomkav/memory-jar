@@ -1,0 +1,38 @@
+# Depth Calculation Weights
+# Controls how "deep" a memory appears in the jar
+# Depth = weighted combination of multiple factors (0=surface, 1=deep)
+
+weights:
+  distance_from_position: 0.4  # Spatial distance from user's current position
+  inverse_local_density: 0.3  # Sparse regions are "deeper"
+  time_since_interaction: 0.2  # Unvisited memories drift deeper
+  inverse_pin_weight: 0.1  # Pinned memories stay surfaced
+
+# Distance normalization
+distance_normalization:
+  method: "minmax"  # Options: "minmax", "zscore", "percentile"
+  max_distance: 2.0  # Maximum expected L2 distance in embedding space
+
+# Local density calculation
+local_density:
+  k_neighbors: 10  # Number of neighbors to consider for density
+  radius: 0.5  # Alternative: use radius-based density
+
+# Time decay
+time_decay:
+  enabled: true
+  half_life_days: 30  # Days until interaction weight halves
+  max_age_days: 365  # Maximum age to consider
+
+# Pin weights
+pin_weights:
+  user_pinned: 1.0  # User explicitly pinned
+  high_interaction: 0.7  # Frequently accessed (>10 interactions)
+  recent: 0.5  # Accessed in last 7 days
+  none: 0.0  # No pinning
+
+# Depth score normalization
+normalization:
+  min_depth: 0.0
+  max_depth: 1.0
+  clamp: true  # Ensure values stay in [0, 1]

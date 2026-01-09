@@ -1,0 +1,44 @@
+# Core dependencies
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+python-dotenv==1.0.0
+
+# Database
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# NLP models
+sentence-transformers==2.3.1
+spacy==3.7.2
+transformers==4.36.2
+torch==2.1.2
+
+# Text processing
+nltk==3.8.1
+scikit-learn==1.4.0
+rake-nltk==1.0.6
+
+# Topic modeling
+gensim==4.3.2
+
+# Vector search
+faiss-cpu==1.7.4
+numpy==1.26.3
+
+# Dimensionality reduction
+umap-learn==0.5.5
+
+# Async task queue
+celery==5.3.4
+redis==5.0.1
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3
+pytest-cov==4.1.0
+httpx==0.26.0
+
+# Utilities
+tenacity==8.2.3

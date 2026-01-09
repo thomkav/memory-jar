@@ -1,0 +1,63 @@
+# Visualization Configuration
+# Controls 2D/3D projection and rendering
+
+# UMAP Projection
+umap:
+  n_components: 3  # 2D or 3D
+  n_neighbors: 15
+  min_dist: 0.1
+  metric: "cosine"
+  random_state: 42
+
+  # Update triggers
+  min_memories_for_projection: 10
+  recompute_threshold: 0.5  # Recompute when corpus grows by 50%
+  incremental_enabled: true
+
+  # Performance
+  low_memory: false
+  n_epochs: 200
+  init: "spectral"
+
+# Rendering
+rendering:
+  # Particle appearance
+  particle_size_base: 2.0
+  particle_size_scale: "interaction_count"  # Options: "interaction_count", "recency", "fixed"
+  particle_opacity_scale: "depth"  # Depth determines opacity
+
+  # Colors
+  color_scheme: "depth_gradient"  # Options: "depth_gradient", "topic", "sentiment", "age"
+  surface_color: "#4A90E2"  # Blue
+  deep_color: "#E8E8E8"  # Light gray
+
+  # Animation
+  fade_in_duration_ms: 1000
+  fade_out_duration_ms: 1000
+  position_interpolation_ms: 500
+
+  # Camera
+  camera_initial_position: [0, 0, 5]
+  camera_fov: 75
+  camera_near: 0.1
+  camera_far: 1000
+
+  # Limits
+  max_visible_particles: 1000
+  lod_enabled: true  # Level of detail
+  frustum_culling: true
+
+# User position indicator
+user_position:
+  type: "sphere"  # Options: "sphere", "cube", "marker"
+  color: "#FF6B6B"  # Red
+  size: 5.0
+  glow: true
+  glow_intensity: 0.5
+
+# Performance
+performance:
+  target_fps: 30
+  enable_stats: false  # Show FPS counter
+  webgl_antialias: true
+  pixel_ratio: "auto"  # Options: "auto", 1, 2

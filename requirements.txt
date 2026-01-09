@@ -1,0 +1,57 @@
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Database
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# NLP and Machine Learning
+sentence-transformers==2.3.1
+spacy==3.7.2
+transformers==4.37.2
+torch==2.1.2
+scikit-learn==1.4.0
+
+# Vector Search
+faiss-cpu==1.7.4
+
+# Topic Modeling
+gensim==4.3.2
+
+# Text Processing
+nltk==3.8.1
+rake-nltk==1.0.6
+
+# Utilities
+python-multipart==0.0.6
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+pyyaml==6.0.1
+
+# Visualization/Dimensionality Reduction
+umap-learn==0.5.5
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3
+httpx==0.26.0
+
+# Development
+black==24.1.1
+flake8==7.0.0
+mypy==1.8.0
+
+# Logging
+loguru==0.7.2
+
+# Async Task Queue
+celery==5.3.4
+redis==5.0.1
+
+# Retry Logic
+tenacity==8.2.3

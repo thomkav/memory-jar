@@ -1,0 +1,31 @@
+# Retrieval Algorithm Parameters
+# These control how memories are surfaced and retrieved
+
+# K-Nearest Neighbor Search
+k_neighbors: 50  # Number of initial candidates from FAISS query
+surface_count: 5  # Number of memories to return to UI
+
+# Depth Filtering
+depth_threshold: 0.3  # Maximum depth for surfaced memories (0=surface, 1=deep)
+deep_dive_threshold: 0.7  # Minimum depth for "dive deeper" mode
+
+# Edge-Based Boosting
+edge_boost_weights:
+  entity: 0.4  # Boost for shared entity edges
+  temporal: 0.2  # Boost for temporal proximity edges
+  interaction: 0.5  # Boost for user interaction edges
+  semantic: 0.3  # Boost for semantic similarity edges
+
+# Diversity Filtering
+diversity_enabled: true
+diversity_threshold: 0.8  # Cosine similarity threshold (higher = more diverse)
+min_diverse_memories: 2  # Minimum memories from different clusters
+
+# Probabilistic Selection
+probabilistic_sampling: true
+temperature: 0.7  # Controls randomness (0=deterministic, 1=uniform random)
+
+# Performance
+query_timeout_ms: 100  # Maximum time for retrieval query
+cache_enabled: true
+cache_ttl_seconds: 30  # Time-to-live for retrieval cache

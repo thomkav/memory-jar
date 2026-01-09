@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: memory-jar-db
+    environment:
+      POSTGRES_DB: memory_jar
+      POSTGRES_USER: memory_jar_user
+      POSTGRES_PASSWORD: memory_jar_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U memory_jar_user -d memory_jar"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - memory-jar-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: memory-jar-backend
+    environment:
+      DATABASE_URL: postgresql://memory_jar_user:memory_jar_password@postgres:5432/memory_jar
+      FAISS_INDEX_PATH: /app/data/faiss_index
+      LOG_LEVEL: INFO
+      PYTHONUNBUFFERED: 1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./config:/app/config
+      - ./data:/app/data
+      - nlp_models:/root/.cache/huggingface
+      - spacy_models:/root/.spacy
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: uvicorn backend.api.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - memory-jar-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    image: nginx:alpine
+    container_name: memory-jar-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - memory-jar-network
+
+volumes:
+  postgres_data:
+    driver: local
+  nlp_models:
+    driver: local
+  spacy_models:
+    driver: local
+
+networks:
+  memory-jar-network:
+    driver: bridge

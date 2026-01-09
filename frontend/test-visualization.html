@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualization Test - Memory Jar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        #container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        .info {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h3>Visualization Test</h3>
+        <button id="loadMockData">Load Mock Data</button>
+        <button id="refresh">Refresh</button>
+        <div class="info">
+            <p>Memories: <span id="count">0</span></p>
+            <p>FPS: <span id="fps">0</span></p>
+        </div>
+    </div>
+
+    <div id="container"></div>
+
+    <script type="module">
+        import { MemoryJarVisualization } from './js/visualization.js';
+
+        // Mock API
+        window.api = {
+            async getProjection() {
+                // Generate mock data
+                const count = 100;
+                const memories = [];
+
+                for (let i = 0; i < count; i++) {
+                    const angle = (i / count) * Math.PI * 2;
+                    const radius = Math.random() * 3 + 1;
+                    const height = (Math.random() - 0.5) * 2;
+
+                    memories.push({
+                        id: `memory-${i}`,
+                        x: Math.cos(angle) * radius,
+                        y: height,
+                        z: Math.sin(angle) * radius,
+                        created_at: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString(),
+                        interaction_count: Math.floor(Math.random() * 10),
+                        word_count: Math.floor(Math.random() * 100) + 10,
+                        sentiment: (Math.random() - 0.5) * 2,
+                        depth: Math.random(),
+                        preview: `This is test memory ${i}. It contains some sample text to demonstrate the visualization.`
+                    });
+                }
+
+                return {
+                    memories,
+                    user_position: [0, 0, 0]
+                };
+            }
+        };
+
+        // Mock showFullMemory
+        window.showFullMemory = (memory) => {
+            console.log('Memory clicked:', memory);
+            alert(`Memory: ${memory.preview}\nDepth: ${memory.depth.toFixed(2)}\nSentiment: ${memory.sentiment.toFixed(2)}`);
+        };
+
+        // Initialize visualization
+        const viz = new MemoryJarVisualization('container');
+        viz.start();
+
+        // Update stats
+        setInterval(() => {
+            document.getElementById('count').textContent = viz.memories.length;
+            document.getElementById('fps').textContent = viz.getFPS();
+        }, 1000);
+
+        // Controls
+        document.getElementById('loadMockData').addEventListener('click', () => {
+            viz.loadMemories();
+        });
+
+        document.getElementById('refresh').addEventListener('click', () => {
+            viz.refresh();
+        });
+    </script>
+</body>
+</html>

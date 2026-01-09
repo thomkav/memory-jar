@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Jar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Main input area - centered on white canvas -->
+    <div class="input-container">
+        <textarea
+            id="memory-input"
+            placeholder="What's on your mind?"
+            autofocus
+            rows="3"
+        ></textarea>
+        <button id="submit-btn" class="submit-btn" aria-label="Add memory to jar">+</button>
+    </div>
+
+    <!-- Feedback messages -->
+    <div id="feedback" class="feedback hidden" role="alert"></div>
+
+    <!-- Peripheral memory encounters - appear around the input -->
+    <div id="memories-container" class="memories-container" aria-live="polite">
+        <!-- Memory snippets will drift in/out here -->
+    </div>
+
+    <!-- Full memory overlay modal -->
+    <div id="full-memory-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button class="close" aria-label="Close memory">&times;</button>
+            <div id="memory-details">
+                <!-- Full memory content loaded here -->
+            </div>
+            <div class="modal-actions">
+                <div class="interaction-section">
+                    <input
+                        type="text"
+                        id="comment-input"
+                        class="comment-input"
+                        placeholder="Add a reflection..."
+                        aria-label="Add comment"
+                    >
+                    <button id="add-comment-btn" class="action-btn">Comment</button>
+                </div>
+                <div class="interaction-section">
+                    <input
+                        type="text"
+                        id="tag-input"
+                        class="tag-input"
+                        placeholder="Add a tag..."
+                        aria-label="Add tag"
+                    >
+                    <button id="add-tag-btn" class="action-btn">Tag</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Visualization Container -->
+    <div id="visualization-container" class="visualization-container hidden">
+        <div id="visualization-canvas"></div>
+        <div class="visualization-controls">
+            <button id="close-viz-btn" class="viz-control-btn">Close Visualization</button>
+            <div class="viz-stats">
+                <span id="viz-memory-count">0 memories</span>
+                <span id="viz-fps">0 FPS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toggle Visualization Button (hidden until visualization is enabled) -->
+    <button id="toggle-viz-btn" class="toggle-viz-btn" title="Toggle 3D Visualization" style="display: none;">
+        <span class="viz-icon">3D</span>
+    </button>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Visualization temporarily disabled - uncomment to enable 3D view -->
+    <!-- <script type="module" src="js/visualization-controller.js"></script> -->
+</body>
+</html>

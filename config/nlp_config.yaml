@@ -1,0 +1,96 @@
+# NLP Processing Configuration
+# Controls all natural language processing components
+
+# Model Paths and Names
+models:
+  sentence_transformer: "all-MiniLM-L6-v2"  # Embedding model (768-dim)
+  spacy: "en_core_web_sm"  # NER and linguistic features
+  sentiment: "distilbert-base-uncased-finetuned-sst-2-english"  # Sentiment analysis
+
+# Text Preprocessing
+preprocessing:
+  lowercase: false  # Preserve case for NER
+  remove_urls: true
+  remove_email: true
+  remove_numbers: false
+  min_word_length: 2
+  max_text_length: 10000  # Characters
+
+# Keyword Extraction
+keyword_extraction:
+  method: "rake"  # Options: "rake", "tfidf", "yake"
+  max_keywords: 10
+  min_keyword_length: 3
+  rake_params:
+    min_phrase_length: 1
+    max_phrase_length: 4
+
+# Named Entity Recognition
+entity_extraction:
+  enabled: true
+  entity_types:
+    - PERSON
+    - ORG
+    - GPE  # Geopolitical entity
+    - LOC  # Location
+    - DATE
+    - EVENT
+    - WORK_OF_ART
+    - PRODUCT
+  min_confidence: 0.5
+  merge_entities: true  # Merge adjacent entities of same type
+
+# Embedding Generation
+embeddings:
+  model: "all-MiniLM-L6-v2"
+  dimension: 768
+  normalize: true  # L2 normalization
+  batch_size: 32
+  device: "cpu"  # Options: "cpu", "cuda"
+
+# Sentiment Analysis
+sentiment:
+  enabled: true
+  model: "distilbert-base-uncased-finetuned-sst-2-english"
+  threshold: 0.6  # Confidence threshold
+  labels:
+    positive: 1.0
+    negative: -1.0
+    neutral: 0.0
+
+# Topic Modeling
+topic_modeling:
+  enabled: false  # Batch process, not per-memory
+  method: "lda"  # Options: "lda", "nmf", "bertopic"
+  num_topics: 10
+  min_corpus_size: 100  # Minimum memories needed
+  update_frequency: "manual"  # Options: "manual", "daily", "weekly"
+  lda_params:
+    passes: 10
+    iterations: 50
+    alpha: "auto"
+    eta: "auto"
+
+# Async Processing
+async_processing:
+  enabled: true
+  queue_type: "memory"  # Options: "memory", "redis", "rabbitmq"
+  max_workers: 4
+  timeout_seconds: 30
+  retry_attempts: 3
+  retry_delay_seconds: 5
+
+# Performance
+performance:
+  cache_embeddings: true
+  cache_ttl_seconds: 3600
+  batch_processing: true
+  min_batch_size: 5
+  max_batch_wait_seconds: 2
+
+# Error Handling
+error_handling:
+  fallback_to_raw_text: true
+  log_failures: true
+  store_partial_results: true
+  skip_on_model_unavailable: false
