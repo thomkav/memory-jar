@@ -64,3 +64,4 @@ htmlcov/
 
 # Docker
 .dockerignore
+backend/ingestion/models/cached_models/
